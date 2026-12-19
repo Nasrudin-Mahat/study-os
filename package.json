@@ -1,0 +1,37 @@
+{
+  "name": "study-os",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Nasrudin's private university workspace for courses, recordings, transcripts and study planning.",
+  "author": "Nasrudin Mahat",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev:renderer": "npm --prefix renderer run dev",
+    "dev:electron": "wait-on http://localhost:5173 && cross-env STUDY_OS_DEV_URL=http://localhost:5173 electron .",
+    "dev": "concurrently --kill-others --names renderer,electron \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "build:renderer": "npm --prefix renderer run build",
+    "prepackage": "node scripts/close-app.cjs",
+    "package": "electron-packager . \"Nasrudin Study OS\" --platform=win32 --arch=x64 --icon=\"electron/app-icon.ico\" --out=\"release\" --overwrite --ignore=\"^/renderer/node_modules\" --ignore=\"^/release\" --ignore=\"^/node_modules/electron-packager\" --ignore=\"^/node_modules/.bin\" --ignore=\"^/node_modules/@huggingface/transformers/\\.cache\"",
+    "release": "npm run build:renderer && npm run package",
+    "start": "npm run build:renderer && electron .",
+    "shortcuts": "electron scripts/make-shortcuts.cjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.0.0",
+    "electron-packager": "^17.1.2",
+    "wait-on": "^8.0.1"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.120.0",
+    "@huggingface/transformers": "^4.2.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "ffmpeg-static": "^5.3.0",
+    "multer": "^2.2.0",
+    "node-ical": "^0.27.1",
+    "openai": "^7.5.0",
+    "wavefile": "^11.0.0"
+  }
+}
